@@ -21,17 +21,41 @@
   --topbar-bg: #a6a6a6;
   --card-bg: #b4b4b4;
   --card-shadow: #737373;
-  --links-bg: #737373;
-  --pill-bg: #737373;
-  --pill-ledge: #414141;
+  --links-bg: #858585;
+  --pill-bg: #616161;
+  --pill-ledge: #363636;
   --pill-soft-shadow: #aeaeae;
-  --light-pill-inner: #dedede;
+  --light-pill-inner: #e2e2e2;
   --ink: #000000;
   --ink-white: #ffffff;
-  --radius-card: clamp(28px, 3vw, 44px);
+  --radius-card: clamp(26px, 2.8vw, 42px);
   --radius-frame: clamp(18px, 1.8vw, 26px);
-  --pad-x: clamp(24px, 5vw, 78px);
-  --pad-y: clamp(32px, 4.2vw, 56px);
+  --pad-x: clamp(24px, 4.6vw, 74px);
+  --pad-y: clamp(22px, 3vh, 42px);
+}
+
+/* Match scrollbar track seamlessly to canvas */
+html {
+  scrollbar-color: #7a7a7a #d9d9d9;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #808080;
+  border-radius: 9999px;
+  border: 2px solid var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555555;
 }
 
 /* ==================== BASE RESET ==================== */
@@ -105,20 +129,20 @@ button:focus-visible {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  padding: var(--pad-y) var(--pad-x) clamp(76px, 8vh, 96px);
+  padding: var(--pad-y) var(--pad-x) clamp(68px, 7.5vh, 88px);
 }
 
 /* ==================== PAGE 1: PROFILE ==================== */
 .profile-layout {
   justify-content: space-between;
-  gap: clamp(28px, 4.5vh, 52px);
+  gap: clamp(18px, 3vh, 38px);
 }
 
 .top-bar {
   width: 100%;
   background-color: var(--topbar-bg);
   border-radius: 9999px;
-  padding: clamp(12px, 1.4vw, 18px) clamp(24px, 3.6vw, 56px);
+  padding: clamp(10px, 1.15vw, 15px) clamp(24px, 3.6vw, 56px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -196,7 +220,7 @@ button:focus-visible {
 
 .avatar-ring {
   flex: 0 0 auto;
-  width: clamp(160px, 19vw, 275px);
+  width: clamp(150px, 16.8vw, 255px);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: clamp(5px, 0.48vw, 7px) solid var(--ink-white);
@@ -283,14 +307,14 @@ button:focus-visible {
 
 .hero-bio {
   margin: 0;
-  max-width: 68ch;
-  font-size: clamp(1.02rem, 1.45vw, 1.4rem);
+  max-width: 66ch;
+  font-size: clamp(1rem, 1.38vw, 1.34rem);
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.58;
   letter-spacing: 0.005em;
   color: var(--ink);
-  text-indent: 2.4em;
-  padding-right: clamp(0px, 1.5vw, 18px);
+  text-indent: 2.2em;
+  padding-right: clamp(0px, 1.2vw, 14px);
 }
 
 /* Right gray Project & Links Card */
@@ -304,11 +328,11 @@ button:focus-visible {
 
 .info-card {
   width: 100%;
-  max-width: 620px;
+  max-width: 600px;
   background-color: var(--card-bg);
   border-radius: var(--radius-card);
-  box-shadow: 14px 12px 0 var(--card-shadow);
-  padding: clamp(28px, 3vw, 44px) clamp(26px, 3.2vw, 48px) clamp(28px, 3.2vw, 46px);
+  box-shadow: 13px 11px 0 var(--card-shadow);
+  padding: clamp(22px, 2.3vw, 36px) clamp(24px, 2.9vw, 44px) clamp(22px, 2.4vw, 38px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -316,25 +340,25 @@ button:focus-visible {
 
 .card-pill {
   background-color: var(--light-pill-inner);
-  border: clamp(4px, 0.42vw, 6px) solid var(--ink-white);
+  border: clamp(4px, 0.4vw, 5.5px) solid var(--ink-white);
   border-radius: 9999px;
   color: var(--ink);
-  font-size: clamp(1.4rem, 2.2vw, 2.15rem);
+  font-size: clamp(1.3rem, 2vw, 2rem);
   font-weight: 800;
   line-height: 1.15;
   text-align: center;
-  padding: clamp(8px, 0.9vw, 12px) clamp(24px, 2.6vw, 38px);
+  padding: clamp(6px, 0.75vw, 10px) clamp(22px, 2.4vw, 36px);
 }
 
 .card-pill-wide {
   width: 82%;
-  max-width: 410px;
+  max-width: 400px;
 }
 
 .card-pill-narrow {
   width: 56%;
-  max-width: 280px;
-  margin-top: clamp(22px, 2.8vh, 34px);
+  max-width: 270px;
+  margin-top: clamp(14px, 2vh, 26px);
 }
 
 .card-list {
@@ -343,13 +367,13 @@ button:focus-visible {
   list-style-type: disc;
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.4vh, 18px);
+  gap: clamp(8px, 1.1vh, 14px);
 }
 
 .project-list {
   width: 100%;
-  margin-top: clamp(22px, 2.6vh, 32px);
-  font-size: clamp(1.06rem, 1.5vw, 1.48rem);
+  margin-top: clamp(14px, 1.9vh, 24px);
+  font-size: clamp(1.02rem, 1.42vw, 1.4rem);
   font-weight: 400;
   color: var(--ink);
 }
@@ -370,20 +394,20 @@ button:focus-visible {
 
 .links-box {
   width: 86%;
-  max-width: 430px;
-  margin-top: clamp(14px, 1.8vh, 22px);
+  max-width: 420px;
+  margin-top: clamp(12px, 1.5vh, 18px);
   background-color: var(--links-bg);
-  border-radius: clamp(18px, 1.8vw, 24px);
-  padding: clamp(16px, 2vw, 24px) clamp(24px, 3.2vw, 48px);
+  border-radius: clamp(18px, 1.7vw, 24px);
+  padding: clamp(12px, 1.5vw, 20px) clamp(22px, 2.8vw, 44px);
   display: flex;
   justify-content: center;
 }
 
 .links-list {
-  font-size: clamp(1.06rem, 1.48vw, 1.44rem);
+  font-size: clamp(1.02rem, 1.38vw, 1.36rem);
   font-weight: 400;
   color: var(--ink);
-  gap: clamp(10px, 1.2vh, 14px);
+  gap: clamp(8px, 1vh, 12px);
 }
 
 .links-list a:hover {
@@ -704,16 +728,17 @@ button:focus-visible {
 /* ==================== TOAST NOTIFICATION ==================== */
 .toast {
   position: fixed;
-  bottom: 70px;
+  top: 18px;
   left: 50%;
-  transform: translateX(-50%) translateY(14px);
+  transform: translateX(-50%) translateY(-14px);
   z-index: 70;
   background-color: #000000;
   color: #ffffff;
   font-size: 0.88rem;
   font-weight: 400;
-  padding: 10px 20px;
+  padding: 10px 22px;
   border-radius: 9999px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -745,6 +770,10 @@ button:focus-visible {
 
   .page {
     min-height: auto;
+  }
+
+  .page-inner {
+    padding-bottom: 94px;
   }
 
   .page-upcoming {
